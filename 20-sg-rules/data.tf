@@ -55,5 +55,5 @@ data "aws_ssm_parameter" "vpn_sg_id" {
 }
 
 data "http" "my_ipv4" {
-  url = "https://ipify.org"
+  url = "https://api.ipify.org"
 }
