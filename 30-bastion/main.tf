@@ -3,10 +3,12 @@ resource "aws_instance" "bastion" {
   instance_type = "t3.micro"
   subnet_id   = local.public_subnet_id
   vpc_security_group_ids = local.bastion_sg_id
+  iam_instance_profile = aws_iam_instance_profile.bastion.name
 
+# We are going to run terraform commands from this instance, so it needs more disk 
    root_block_device {
     volume_type           = "gp3"
-    volume_size           = 30
+    volume_size           = 50
   
     tags = local.common_tags
   }
